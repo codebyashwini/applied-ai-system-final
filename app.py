@@ -12,7 +12,9 @@ from src.recommender import (
     MoodFirstStrategy,
     EnergyFocusedStrategy,
 )
+from src.agent import RecommendationAgent
 import pandas as pd
+import os
 
 st.set_page_config(
     page_title="🎵 Music Recommender",
@@ -31,7 +33,21 @@ st.markdown(
 def load_data():
     return load_songs("data/songs.csv")
 
+@st.cache_resource
+def initialize_agent():
+    """Initialize Claude agent if API key is available."""
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if api_key:
+        try:
+            agent = RecommendationAgent(api_key=api_key)
+            return agent
+        except Exception as e:
+            st.warning(f"Could not initialize Claude agent: {e}")
+            return None
+    return None
+
 songs = load_data()
+agent = initialize_agent()
 
 # Sidebar controls
 st.sidebar.header("🎛️ User Preferences")
@@ -171,6 +187,46 @@ for idx, (song, score, explanation) in enumerate(recommendations):
             reasons = explanation.split(" | ")
             for reason in reasons:
                 st.markdown(f"• {reason}")
+
+# Claude AI Analysis (RAG + Agentic Workflow)
+st.markdown("---")
+st.subheader("🤖 AI-Powered Analysis (Claude Agent)")
+
+if agent:
+    if st.checkbox("Show Claude AI explanations", value=False):
+        st.markdown("""
+        This section uses Claude's agentic workflow to:
+        - Analyze your preferences deeply
+        - Provide personalized explanations for each recommendation
+        - Use RAG to retrieve relevant song context
+        - Multi-step reasoning for confidence scores
+        """)
+
+        with st.spinner("Claude is analyzing your recommendations..."):
+            try:
+                agent.initialize_retriever(songs)
+                explanations = agent.analyze_recommendations(user_prefs, recommendations, k=3)
+
+                st.markdown("#### Intelligent Explanations")
+                for i, exp in enumerate(explanations, 1):
+                    with st.container(border=True):
+                        col1, col2 = st.columns([3, 1])
+                        with col1:
+                            st.markdown(f"**{i}. {exp.song_title}** by {exp.artist}")
+                            st.markdown(f"_{exp.explanation}_")
+                        with col2:
+                            st.metric("Confidence", f"{exp.confidence:.0f}%")
+
+                # Show reasoning trace
+                if st.checkbox("Show reasoning trace"):
+                    st.markdown("#### Agent Reasoning Steps")
+                    for i, step in enumerate(explanations[0].reasoning_trace, 1):
+                        with st.expander(f"Step {i}"):
+                            st.markdown(step)
+            except Exception as e:
+                st.error(f"Error analyzing with Claude: {e}")
+else:
+    st.info("💡 Tip: Set `ANTHROPIC_API_KEY` environment variable to enable Claude AI explanations and agentic analysis.")
 
 # Compare strategies section
 st.markdown("---")

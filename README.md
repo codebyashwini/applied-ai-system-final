@@ -108,6 +108,49 @@ This mirrors how real-world recommenders work at their core: **represent items a
 
 ---
 
+---
+
+## 🚀 Advanced AI Features
+
+This project includes three advanced AI capabilities that go beyond the basic recommender:
+
+### 1. **Agentic Workflow** - Multi-Step Claude Reasoning
+The system uses Claude's API to implement an agentic workflow that:
+- **Step 1**: Analyzes your taste profile to understand what you're looking for
+- **Step 2**: Evaluates each recommendation against your preferences
+- **Step 3**: Generates personalized explanations with confidence scores
+- **Step 4**: Processes user feedback iteratively to refine future recommendations
+
+**How it works**: The agent maintains conversation history and uses multi-turn reasoning to provide intelligent, contextual explanations that go far beyond simple score breakdowns.
+
+**Files**: `src/agent.py` - `RecommendationAgent` class implements the agentic workflow.
+
+### 2. **RAG Enhancement** - Song Metadata Retrieval
+The system implements Retrieval-Augmented Generation by:
+- **Retrieving** similar songs based on musical similarity (genre, mood, energy)
+- **Augmenting** Claude's explanations with relevant song context
+- **Grounding** recommendations in actual song data, not just scores
+
+**How it works**: Before Claude generates an explanation, it retrieves similar songs to understand the musical landscape and provide richer context about why recommendations work together.
+
+**Files**: `src/agent.py` - `RAGRetriever` class implements contextual song lookup.
+
+### 3. **Test Harness & Evaluation** - Reliability Measurement
+A comprehensive evaluation suite that:
+- **Runs** the agent on 5 diverse test user profiles
+- **Measures** recommendation quality across multiple dimensions:
+  - Genre/mood matching accuracy
+  - Confidence levels
+  - Recommendation diversity
+  - Agent consistency
+- **Reports** pass/fail status and detailed metrics
+
+**How it works**: The evaluator stress-tests the system across edge cases (high-energy classical fans, mood mismatches, etc.) and reports reliability scores.
+
+**Files**: `src/evaluation.py` - `RecommendationEvaluator` class.
+
+---
+
 ## Getting Started
 
 ### Setup
@@ -118,18 +161,33 @@ This mirrors how real-world recommenders work at their core: **represent items a
    python -m venv .venv
    source .venv/bin/activate      # Mac or Linux
    .venv\Scripts\activate         # Windows
+   ```
 
 2. Install dependencies
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-3. Run the app:
+3. **Set up Claude API key** (required for AI features):
 
-```bash
-python -m src.main
-```
+   ```bash
+   export ANTHROPIC_API_KEY="your-api-key-here"
+   ```
+
+   Get an API key from [console.anthropic.com](https://console.anthropic.com/keys)
+
+4. Run the interactive app:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+5. (Optional) Run the evaluation suite to test agent reliability:
+
+   ```bash
+   python test_agent.py
+   ```
 
 ### Running Tests
 
