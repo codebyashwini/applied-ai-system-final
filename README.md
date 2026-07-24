@@ -108,6 +108,28 @@ This mirrors how real-world recommenders work at their core: **represent items a
 
 ---
 
+## System Architecture
+
+See the complete system architecture diagram below:
+
+![Music Recommender System Architecture](assets/architecture-diagram.png)
+
+**Detailed Architecture Documentation**: See [`diagrams/architecture.mmd`](diagrams/architecture.mmd) and [`diagrams/README.md`](diagrams/README.md) for the full Mermaid diagram source and component descriptions.
+
+### Architecture Highlights
+
+The system consists of 9 interconnected layers:
+
+1. **Input Layer** — User preferences (genre, mood, energy, valence, danceability) and settings (strategy, k, diversity mode)
+2. **Core Engine** — Song database with 60+ songs and 6+ attributes
+3. **Scoring Strategies** — 4 pluggable strategies (Balanced, Genre-First, Mood-First, Energy-Focused)
+4. **Recommendation Processing** — Scoring → Diversity filtering → Ranking
+5. **AI-Powered Analysis** — RAG retriever + Claude agent (optional, requires API key)
+6. **Output & Presentation** — Explanation generation with confidence scores
+7. **Testing & Evaluation** — Automated test harness with 6 predefined user personas
+8. **Human Review** — Manual evaluation and feedback loops
+9. **Persistent Logging** — Complete audit trail of all decisions
+
 ---
 
 ## 🚀 Advanced AI Features

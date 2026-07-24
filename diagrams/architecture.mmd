@@ -1,0 +1,107 @@
+graph TB
+    User["👤 User\n(Streamlit UI)"]
+
+    subgraph "Input Layer"
+        Prefs["User Preferences<br/>(genre, mood, energy,<br/>valence, danceability)"]
+        Settings["Recommendation Settings<br/>(strategy, k, diversity)"]
+    end
+
+    subgraph "Core Recommendation Engine"
+        DataLoader["Data Loader<br/>(load_songs)<br/>↓<br/>Songs CSV"]
+        SongDB["🎵 Song Database<br/>(60+ songs)<br/>6 Attributes:<br/>Genre, Mood, Energy,<br/>Valence, Danceability,<br/>Popularity"]
+    end
+
+    subgraph "Scoring Strategies"
+        BalancedStrat["Balanced Strategy<br/>Genre 10 + Mood 5<br/>+ Energy 3 + ..."]
+        GenreStrat["Genre-First Strategy<br/>Genre 15 (PRIORITY)<br/>+ Energy 4 + ..."]
+        MoodStrat["Mood-First Strategy<br/>Mood 12 (PRIORITY)<br/>+ Genre 6 + ..."]
+        EnergyStrat["Energy-Focused Strategy<br/>Energy 5 (PRIORITY)<br/>+ Valence 3 + ..."]
+    end
+
+    subgraph "Recommendation Processing"
+        Scorer["Scoring Engine<br/>(score_song)<br/>↓<br/>Compute Match Scores"]
+        Diversity["Diversity Filter<br/>(penalty-based)<br/>↓<br/>Prevent Filter Bubble"]
+        Ranker["Ranking Engine<br/>(sort by score)<br/>↓<br/>Top-K Selection"]
+    end
+
+    subgraph "AI-Powered Analysis (Optional)"
+        RAG["🔍 RAG Retriever<br/>(retrieve_similar_songs)<br/>↓<br/>Context-aware<br/>Song Similarity"]
+        Agent["🤖 Claude Agent<br/>(RecommendationAgent)<br/>↓<br/>Multi-step Reasoning"]
+        ConvHistory["Conversation History<br/>(Multi-turn RAG)"]
+        Reasoner["Reasoning Steps<br/>Step 1: Analyze Prefs<br/>Step 2: Present Recs<br/>Step 3: Refine Explains"]
+    end
+
+    subgraph "Output & Presentation"
+        Explainer["Explanation Generator<br/>(parse_claude_explanations)<br/>↓<br/>Confidence Scores<br/>+ Reasoning Trace"]
+        Output["📊 Recommendation Output<br/>(ranked songs +<br/>scores + explanations)"]
+    end
+
+    subgraph "Testing & Evaluation"
+        TestProfiles["Test Profiles<br/>(6 predefined<br/>user personas)"]
+        Evaluator["RecommendationEvaluator<br/>(run_test_suite)<br/>↓<br/>Quality Checks"]
+        Metrics["Metrics<br/>• Pass Rate<br/>• Avg Confidence<br/>• Quality Scores"]
+    end
+
+    subgraph "Human Review & Iteration"
+        HumanReview["👥 Human Evaluation<br/>(manual inspection)<br/>↓<br/>Verify relevance &<br/>diversity of results"]
+        Feedback["User Feedback<br/>(process_feedback)<br/>↓<br/>Iterative Refinement"]
+    end
+
+    subgraph "Persistent Logging"
+        InteractionLog["ai_interactions.md<br/>(Agentic Workflow Log)"]
+        EvalLog["EVALUATION_SUMMARY.md<br/>(Test Results)"]
+    end
+
+    User --> Prefs
+    User --> Settings
+
+    Prefs --> DataLoader
+    Settings --> DataLoader
+    DataLoader --> SongDB
+
+    SongDB --> BalancedStrat
+    SongDB --> GenreStrat
+    SongDB --> MoodStrat
+    SongDB --> EnergyStrat
+
+    Prefs --> Scorer
+    BalancedStrat --> Scorer
+    GenreStrat --> Scorer
+    MoodStrat --> Scorer
+    EnergyStrat --> Scorer
+    SongDB --> Scorer
+
+    Scorer --> Diversity
+    Diversity --> Ranker
+    Ranker --> Output
+
+    Prefs --> RAG
+    SongDB --> RAG
+    RAG --> Agent
+    RAG --> ConvHistory
+    ConvHistory --> Reasoner
+    Reasoner --> Agent
+
+    Output --> Explainer
+    Agent --> Explainer
+    Explainer --> Output
+
+    Output --> HumanReview
+    HumanReview --> Feedback
+    Feedback --> Agent
+
+    Output --> TestProfiles
+    TestProfiles --> Evaluator
+    Evaluator --> Metrics
+
+    Agent --> InteractionLog
+    Evaluator --> EvalLog
+    Metrics --> EvalLog
+
+    style User fill:#e1f5ff
+    style HumanReview fill:#fff3e0
+    style Agent fill:#f3e5f5
+    style RAG fill:#f3e5f5
+    style Evaluator fill:#fff3e0
+    style InteractionLog fill:#e8f5e9
+    style EvalLog fill:#e8f5e9
