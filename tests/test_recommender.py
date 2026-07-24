@@ -13,6 +13,12 @@ def make_small_recommender() -> Recommender:
             valence=0.9,
             danceability=0.8,
             acousticness=0.2,
+            popularity=85,
+            release_decade="2020s",
+            detailed_mood_tags="upbeat,positive,energetic",
+            vocal_presence=0.85,
+            instrumentation="electronic",
+            familiarity_level="mainstream",
         ),
         Song(
             id=2,
@@ -25,6 +31,12 @@ def make_small_recommender() -> Recommender:
             valence=0.6,
             danceability=0.5,
             acousticness=0.9,
+            popularity=65,
+            release_decade="2020s",
+            detailed_mood_tags="relaxing,ambient,study",
+            vocal_presence=0.3,
+            instrumentation="acoustic",
+            familiarity_level="niche",
         ),
     ]
     return Recommender(songs)
